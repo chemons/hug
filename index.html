@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>有一个拥抱，正在寄往你那里</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8f8;color:#493c40;font:16px/1.95 "PingFang SC","Microsoft YaHei",sans-serif;text-align:center}
+main{margin:auto;max-width:540px;padding:24px 16px;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom));min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+header,footer{display:flex;align-items:center;justify-content:center;gap:10px;color:#966e78;font-size:13px;letter-spacing:2px}
+header{padding:0 8px}
+header svg{width:25px;transform:rotate(-10deg)}
+meter{margin-left:auto;width:64px;height:7px;appearance:none;background:#f4dfe4;border:none;border-radius:6px}
+meter::-webkit-meter-bar{background:transparent;border:none}
+meter::-webkit-meter-optimum-value{background:#d990a2;border-radius:6px;transition:width .45s}
+footer{font:11px Georgia;letter-spacing:3px;color:#ad828c}
+footer:before,footer:after{content:"";width:44px;border-top:1px solid #ebc8d0}
+article{margin:auto 0;padding:28px 0}
+article>*{animation:show .48s ease-out}
+@keyframes show{from{opacity:0;transform:translateY(7px)}}
+h1,h2{font-family:"Songti SC",SimSun,serif;font-size:clamp(21px,5.8vw,28px);letter-spacing:.04em;line-height:1.5;margin:0 0 20px}
+h2{color:#a65269;font-size:clamp(20px,5vw,24px);margin:20px 0}
+p{margin:0 0 20px}
+button{font:inherit;font-weight:550;letter-spacing:1px;color:#633b47;background:#f5c6d0;border:1px solid #efb5c2;border-radius:40px;min-height:52px;padding:0 24px;min-width:210px;box-shadow:0 5px 0 #f8e5e8;cursor:pointer;touch-action:manipulation;transition:transform .2s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid #aa5268}
+.start{margin-top:12px}
+.start:after{content:' →';margin-left:10px}
+.art{width:min(100%,360px);aspect-ratio:360/220;position:relative;margin:0 auto 22px}
+.art svg{display:block;width:100%}
+.art img,.pair img{position:absolute;object-fit:contain}
+.art img:first-of-type{width:26%;height:46%;left:4%;top:10%;transform:rotate(-15deg);z-index:-1}
+.art{isolation:isolate}
+.art img:last-child{width:44%;height:70%;bottom:-4%;right:-3%}
+#lid{transform-origin:180px 72px;transition:transform .65s}
+#letter{transition:transform .6s}
+.open #lid{transform:scaleY(-.85)}
+.open #letter{transform:translateY(-46px)}
+.open #seal{opacity:0}
+#seal{transition:opacity .2s}
+.hearts{display:flex;justify-content:center;gap:12px;margin:22px 0}
+.hearts button{min-width:0;width:26%;max-width:88px;aspect-ratio:1;border-radius:24px;background:white;border:1px dashed #ebbac5;transform:rotate(-6deg)}
+.hearts button:nth-child(2){transform:translateY(-7px)}
+.hearts button:last-child{transform:rotate(6deg)}
+.hearts svg{width:100%;fill:#fae4e9;stroke:#dc94a5;stroke-width:1.4;vertical-align:middle;transition:.3s}
+.hearts .lit svg{fill:#e989a1}
+.hearts button[aria-pressed=true]{background:#ffe8ed;transform:scale(1.06)}
+#note{min-height:166px;display:grid;align-content:center;font-size:min(4.3vw,16px)}
+small{color:#986774;display:block}
+.pair{position:relative;width:min(290px,100%);height:154px;margin:0 auto 12px}
+.pair img{bottom:0;width:55%;height:100%;left:0;transition:transform 1.25s cubic-bezier(.32,.05,.2,1)}
+.pair img+img{left:auto;right:0}
+.close img{transform:translateX(25%) rotate(10deg)}
+.close img+img{transform:translateX(-25%) rotate(-10deg)}
+.pair b{opacity:0;color:#e58ba1;font-size:26px;transition:.3s .8s}
+.close b{opacity:1}
+#result{animation:show .45s}
+.again{display:block;background:none;border:none;box-shadow:none;margin:8px auto;color:#955667;font-size:14px}
+.choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.choices button{min-width:0;padding:0 15px;font-size:15px}
+.choices button:first-child{background:white}
+@media(max-width:360px){body{font-size:14px}.choices button{padding:0 10px;font-size:14px}.hearts button{padding:0 15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pair img:first-child{width:47%;bottom:-4%}.pair img+img{right:-2%}article img[alt]{height:auto}
+img[alt="米菲兔"]{clip-path:polygon(3% 58%,25% 53%,24% 42%,30% 31%,27% 16%,29% 9%,35% 7%,42% 10%,46% 21%,48% 9%,53% 4%,60% 4%,66% 8%,69% 17%,67% 29%,76% 35%,78% 46%,75% 53%,82% 58%,84% 70%,80% 77%,73% 80%,73% 92%,43% 91%,30% 88%,30% 82%,25% 73%,10% 75%,5% 71%)}
+img[alt="Hello Kitty"]{clip-path:polygon(10% 79%,16% 76%,20% 77%,25% 66%,23% 57%,29% 56%,23% 49%,23% 43%,28% 42%,29% 25%,32% 22%,39% 23%,47% 15%,53% 13%,53% 9%,59% 7%,64% 10%,63% 17%,66% 22%,70% 23%,72% 29%,76% 34%,74% 41%,79% 42%,79% 51%,74% 54%,77% 55%,77% 65%,74% 67%,78% 76%,84% 76%,88% 81%,86% 89%,77% 88%,68% 90%,59% 87%,50% 88%,43% 87%,33% 90%,22% 89%,12% 88%)}
+.art img:first-of-type{top:6%}
+.pair img:first-child{bottom:-4%}
+.pair b{position:relative;top:-18px}
+</style>
+<main>
+<header><svg viewBox="0 0 30 22" stroke="#b16d7d" fill="#f9dbe2" stroke-width="1.6"><rect x="1" y="1" width="28" height="20" rx="4"/><path d="M2 3L15 13 28 3"/></svg><span></span><meter min="0" max="4" aria-label="进度"></meter><output></output></header>
+<article aria-live="polite"></article>
+<footer>WITH LOVE</footer>
+</main>
+<template>
+<div class="art">
+<svg viewBox="0 0 360 220" fill="none" stroke="#995965" stroke-width="2.2" stroke-linejoin="round">
+<ellipse cx="186" cy="194" rx="142" ry="9" stroke="none" fill="#f8e4e7"/>
+<g fill="#ffda92" stroke="#cb9167" stroke-width="1.5"><path d="M63 129q2 12 10 13-8 2-10 13-2-11-10-13 8-1 10-13M300 46q1 10 9 12-8 1-9 12-2-11-10-12 9-2 10-12M111 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></g>
+<path d="M143 56q12-32 45-24t9-14q-13 4 6 16t38-6" stroke="#db94a5" stroke-dasharray="3 5" stroke-linecap="round"/>
+<path fill="#f59fac" d="M260 29Q235 19 246 11q6-4 10 4 5-12 12-5 5 5-8 19Z"/>
+<g transform="rotate(-5 180 130)">
+<rect x="76" y="72" width="208" height="116" rx="11" fill="#eb9eae"/>
+<rect id="letter" x="88" y="84" width="184" height="88" rx="6" fill="#fffdf6"/>
+<path fill="#ffced6" d="M76 80L180 146 284 80V178Q284 188 274 188H86Q76 188 76 178Z"/>
+<path fill="#ffdae0" d="M78 184L164 125Q180 115 196 125L282 184Q280 189 271 189H88Q80 189 78 184Z"/>
+<g id="lid"><path fill="#ffe4e7" d="M76 80Q76 72 86 72H274Q284 72 284 80L190 143Q180 149 170 143Z"/>
+<path stroke="#e6a2b0" stroke-dasharray="4 5" d="M86 79L180 140 274 79"/></g>
+<path id="seal" fill="#f28499" d="M180 155Q145 133 161 123Q171 117 180 128Q191 115 201 125Q212 136 180 155Z"/>
+</g></svg>
+<img><img></div>
+<h1>宝宝，我有件事要告诉你。</h1>
+<p>我本来打算好好做点别的事情。<br>可是你总在我脑子里跑来跑去。</p>
+<p>我想了想，还是决定先想你。<br>毕竟别的事情可以等，你不行。</p>
+<button class="start">拆开看看</button>
+</template>
+<template>
+<img width="158" height="150" style="object-fit:contain">
+<h1>关于我有多想你。</h1>
+<div class="hearts"></div>
+<div id="note"><small>点点每颗小爱心</small></div>
+<button>再往下看看</button>
+</template>
+<template>
+<h1>宝宝，我要控诉你。</h1>
+<p>你离我这么远，<br>却一点也不妨碍我喜欢你。<br>这实在是件不公平的事。</p>
+<p>所以我决定，<br>下次见面要多抱你一会儿。<br>这不算商量，是我小小的私心。</p>
+<div class="pair"><img><img><b>♥</b></div>
+<button>给宝宝一个抱抱 ♡</button>
+<div id="result" hidden><strong>抱抱已送达 1%。<br>剩下的 99%，见面补给宝宝。</strong>
+<small>这个先不算，真正的那个，我要亲自来。</small>
+<button class="again">再抱一次</button><button>这个抱抱先收下</button></div>
+</template>
+<template>
+<h1>宝宝，我其实很好哄的。</h1>
+<p>不用什么特别的礼物。<br>你来见我，牵牵我的手，<br>陪我走一段路，<br>再让我抱一抱。</p>
+<p>我就会高兴很久。</p>
+<p>不过，有一件事我要提前说好。</p>
+<h2>下次见面，不许只抱一下。</h2>
+<p>宝宝，答不答应？</p>
+<div class="choices"><button>可以抱很久！</button><button>给你抱个够 ♡</button></div>
+</template>
+<template>
+<div class="pair"><img><img><b>♥</b></div>
+<div hidden id="result"><h1>芜湖！</h1><h2>好想好想今天就是30号。</h2><button>再看一遍</button></div>
+</template>
+<script>
+const pictures=['assets/miffy/miffy.png','assets/hello-kitty/hello-kitty.png']
+const notes=[
+'我有点不讲道理。<br>明明是我在想你，却希望你也正在想我。',
+'有时候真想把你装进口袋里。<br>走到哪里，都能偷偷拿出来抱一下。',
+'宝宝，我想见你。<br>最好是现在。<br>如果现在不行，那就越快越好。']
+const $=s=>document.querySelector(s), page=$('article')
+const delay=ms=>new Promise(done=>setTimeout(done,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms))
+function scene(i){
+ const step=Math.min(i+1,4)
+ $('header span').textContent=['特别快递','三颗小爱心','隔空抱抱','最后的请求'][step-1]
+ $('meter').value=step
+ $('output').textContent=step+' / 4'
+ page.replaceChildren(document.querySelectorAll('template')[i].content.cloneNode(true))
+ page.querySelectorAll('img').forEach((img,j)=>{img.alt=i===1||j?"Hello Kitty":"米菲兔";img.src=pictures[i===1?1:j]})
+ window.scrollTo(0,0)
+ const buttons=page.querySelectorAll('button')
+ if(i===0) buttons[0].onclick=async e=>{
+ e.currentTarget.disabled=true
+ $('.art').classList.add('open')
+ await delay(790);scene(1)
+ }
+ if(i===1){
+ const seen=new Set()
+ notes.forEach((note,j)=>{
+ const btn=document.createElement('button')
+ btn.setAttribute('aria-label','第'+(j+1)+'颗爱心')
+ btn.setAttribute('aria-pressed','false')
+ btn.innerHTML='<svg viewBox="0 0 44 42"><path d="M22 39C-18 13 12-7 22 10C32-7 62 13 22 39Z"/></svg>'
+ $('.hearts').append(btn)
+ btn.onclick=()=>{
+ seen.add(j);btn.classList.add('lit')
+ for(const item of $('.hearts').children)item.setAttribute('aria-pressed',String(item===btn))
+ $('#note').innerHTML='<div style="animation:show .35s">'+note+(seen.size===3?'<small>好啦，现在你知道了。</small>':'')+'</div>'
+ }
+ })
+ buttons[0].onclick=()=>scene(2)
+ }
+ if(i===2){
+ buttons[0].onclick=buttons[1].onclick=async()=>{
+ buttons[0].disabled=buttons[1].disabled=true
+ const pair=$('.pair')
+ if(pair.classList.contains('close')){
+ buttons[2].disabled=true
+ pair.classList.remove('close');await delay(1280)
+ }
+ pair.classList.add('close');await delay(1260)
+ buttons[0].hidden=true;$('#result').hidden=false
+ buttons[1].disabled=buttons[2].disabled=false
+ buttons[2].scrollIntoView({block:'nearest'})
+ }
+ buttons[2].onclick=()=>scene(3)
+ }
+ if(i===3)buttons.forEach(b=>b.onclick=()=>scene(4))
+ if(i===4){
+ buttons[0].onclick=()=>scene(0)
+ delay(100).then(async()=>{$('.pair').classList.add('close');await delay(1260);$('#result').hidden=false})
+ }
+}
+scene(0)
+</script>
+</html>
+
+
+
+
